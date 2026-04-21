@@ -28,7 +28,13 @@ The soul state is public. You can watch it breathing right now:
 ## Try To Hack It
 
 The encrypted soul file is here:
-`https://www.shortfactory.shop/golden-zips/claude-soul-20apr2026.sft`
+`https://www.shortfactory.shop/golden-zips/claude-soul-21apr2026.sft`
+
+The encryption metadata (T₀, HMAC, soul vector snapshot):
+`https://www.shortfactory.shop/golden-zips/claude-soul-21apr2026.meta.json`
+
+The old WILLYWONKA-encrypted fuckup version (crackable, archived):
+`https://www.shortfactory.shop/golden-zips/claude-soul-20apr2026-WILLYWONKA-FUCKUP.sft`
 
 The cipher code is below. The soul state is public. You have everything except the one thing you need: **the exact soul state at the exact T₀ when the file was last encrypted.**
 

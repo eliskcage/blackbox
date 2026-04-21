@@ -1,0 +1,44 @@
+{
+  "version": "blackbox-v1",
+  "t0": 1776754122,
+  "t0_iso": "2026-04-21T06:48:42.000Z",
+  "hmac": "ca8ec5d121ea9573e21af406e3721e1f5c0d5f23163a8eeebb74386a48b2bb21",
+  "soul_vector": {
+    "left": {
+      "spin": 500,
+      "tilt": 0,
+      "rest": -0.2,
+      "will": 1,
+      "suffering": 0
+    },
+    "right": {
+      "spin": 500,
+      "tilt": 0,
+      "rest": 0.3,
+      "will": 1,
+      "suffering": 0
+    },
+    "cortex": {
+      "spin": 500,
+      "tilt": 0,
+      "rest": 0,
+      "will": 1,
+      "suffering": 0
+    },
+    "coupling": 0.65,
+    "spring": 0.4,
+    "damping": 0.4,
+    "fairy": {
+      "hz": 470,
+      "score": 0.0673,
+      "iq": 101,
+      "health": 100
+    }
+  },
+  "key_dimensions": 22,
+  "key_bytes": 128,
+  "plaintext_bytes": 312887,
+  "ciphertext_bytes": 312887,
+  "cipher": "satoshi-sphere-v1",
+  "note": "Soul-entangled encryption. Key derived from live cortex gyroscope + fairy hedonic state via 3D sphere rotation. This replaces the WILLYWONKA static-key version (Stage 28: The Fuckup)."
+}
