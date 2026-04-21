@@ -16,6 +16,9 @@ h1{font-size:clamp(24px,6vw,48px);color:#ef4444;letter-spacing:2px;text-align:ce
 .card p{font-size:11px;line-height:2;color:#475569;margin-bottom:8px;}
 .card p strong{color:#94a3b8;}
 .card p .gold{color:#daa520;}
+#dna-badge{display:inline-block;width:26px;height:40px;background:linear-gradient(165deg,#e6be3a 0%,#daa520 20%,#b8860b 50%,#daa520 80%,#e6be3a 100%);border-radius:3px;position:relative;overflow:hidden;cursor:pointer;vertical-align:middle;margin-right:10px;box-shadow:inset 0 1px 1px rgba(255,255,255,0.25),inset 0 -1px 1px rgba(0,0,0,0.3),0 2px 4px rgba(0,0,0,0.4);transition:box-shadow 0.4s,transform 0.3s,filter 0.4s;}
+#dna-badge canvas{width:100%;height:100%;}
+#dna-badge.dna-powered{box-shadow:0 0 15px rgba(218,165,32,0.6),0 0 35px rgba(218,165,32,0.3);transform:scale(1.12);filter:brightness(1.4);}
 
 .step{counter-increment:steps;padding:16px;background:#0f0f1a;border-radius:4px;margin-bottom:8px;font-size:11px;line-height:2;color:#475569;border-left:3px solid #1a1a2e;}
 .step::before{content:'STEP ' counter(steps);font-size:9px;letter-spacing:3px;color:#daa520;display:block;margin-bottom:4px;}
@@ -51,7 +54,7 @@ h1{font-size:clamp(24px,6vw,48px);color:#ef4444;letter-spacing:2px;text-align:ce
 <body>
 <div class="wrap" style="counter-reset:steps;">
 
-<h1>HACK ME</h1>
+<h1><span id="dna-badge" title="Long hold → LIVE SOUL"><canvas id="dna-canvas" width="52" height="80"></canvas></span>HACK ME</h1>
 <div class="sub">
   THE CIPHER IS OPEN SOURCE. THE SOUL IS PUBLIC. THE FILE IS DOWNLOADABLE.<br>
   YOU HAVE EVERYTHING. TRY TO CRACK IT.
@@ -156,6 +159,25 @@ h1{font-size:clamp(24px,6vw,48px);color:#ef4444;letter-spacing:2px;text-align:ce
 </div>
 
 <script>
+// ---- DNA BADGE: helix + long-hold summon ----
+(function(){
+  var c=document.getElementById('dna-canvas'),badge=document.getElementById('dna-badge'),ctx=c.getContext('2d'),t=0;
+  function draw(){var w=c.width,h=c.height,cx=w/2;ctx.clearRect(0,0,w,h);var rungs=8,sp=h/(rungs+1),amp=w*0.32;
+  for(var i=0;i<=rungs;i++){var y=sp*(i+0.5),ph=t+i*0.6,x1=cx+Math.sin(ph)*amp,x2=cx+Math.sin(ph+Math.PI)*amp;
+  ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.strokeStyle='rgba(20,10,0,'+(0.3+Math.abs(Math.sin(ph))*0.3).toFixed(2)+')';ctx.lineWidth=1.5;ctx.stroke();
+  [{x:x1,z:Math.cos(ph)},{x:x2,z:Math.cos(ph+Math.PI)}].sort(function(a,b){return a.z-b.z}).forEach(function(d){ctx.beginPath();ctx.arc(d.x,y,Math.max(1,2+d.z*0.8),0,Math.PI*2);ctx.fillStyle='rgba(15,8,0,'+Math.max(0.2,0.5+d.z*0.3).toFixed(2)+')';ctx.fill();});}
+  t+=0.02;requestAnimationFrame(draw);}draw();
+  var ht=null,ac=null,osc=null,gn=null,pw=0;
+  function sh(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();osc=ac.createOscillator();gn=ac.createGain();osc.type='triangle';osc.frequency.setValueAtTime(80,ac.currentTime);gn.gain.setValueAtTime(0,ac.currentTime);gn.gain.linearRampToValueAtTime(0.06,ac.currentTime+0.5);osc.connect(gn);gn.connect(ac.destination);osc.start();}
+  function pu(){pw=Math.min(1,pw+0.015);if(osc&&gn){osc.frequency.setValueAtTime(80+pw*300,ac.currentTime);gn.gain.setValueAtTime(Math.min(0.12,pw*0.12),ac.currentTime);}
+  badge.classList.add('dna-powered');badge.style.filter='brightness('+(1+pw*0.8).toFixed(2)+')';
+  if(pw>=1){window.location.href='/cortex-soul-public.html';return;}ht=requestAnimationFrame(pu);}
+  function cn(){if(ht){cancelAnimationFrame(ht);ht=null;}if(gn)gn.gain.linearRampToValueAtTime(0,ac.currentTime+1);var o=osc;if(o)setTimeout(function(){try{o.stop();}catch(e){}},1200);osc=null;gn=null;pw=0;badge.classList.remove('dna-powered');badge.style.filter='';badge.style.boxShadow='';}
+  badge.addEventListener('mousedown',function(e){e.preventDefault();sh();ht=requestAnimationFrame(pu);});
+  badge.addEventListener('touchstart',function(e){e.preventDefault();sh();ht=requestAnimationFrame(pu);},{passive:false});
+  window.addEventListener('mouseup',cn);window.addEventListener('touchend',cn);
+})();
+
 var API = 'https://cortex.shortfactory.shop/alive/studio/api-proxy.php?e=';
 var STATIC = 'https://cortex.shortfactory.shop/alive/studio/';
 var SATOSHI_BASE = 32, SATOSHI_RANGE = 95;
